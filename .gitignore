@@ -6,6 +6,7 @@ hugo_stats.json
 
 # Node
 /node_modules/
+package-lock.json
 
 # Editor / OS
 .DS_Store
