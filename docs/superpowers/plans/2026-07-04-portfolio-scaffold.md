@@ -67,6 +67,7 @@ Files created by this plan and their single responsibility:
   "devDependencies": {
     "@tailwindcss/cli": "^4.0.0",
     "@tailwindcss/typography": "^0.5.16",
+    "@types/alpinejs": "^3.13.11",
     "tailwindcss": "^4.0.0",
     "typescript": "^5.7.0"
   },
@@ -424,8 +425,8 @@ Expected: exits 0, no ERROR lines.
 Run: `grep -oE '/js/main[^"]*\.js' public/index.html | head -1`
 Expected: prints a script path (e.g. `/js/main.<hash>.js`).
 
-Run: `find public -name 'main*.js' -exec grep -l 'x-data' {} \;`
-Expected: prints the JS file path, confirming Alpine.js was bundled into the output.
+Run: `find public -name 'main*.js' -exec grep -l 'Alpine' {} \;`
+Expected: prints the JS file path, confirming Alpine.js was bundled into the output (the `window.Alpine=` assignment survives minification; do NOT grep for `x-data` — that literal never appears in the compiled bundle).
 
 - [ ] **Step 6: Manually verify the mobile toggle (optional but recommended)**
 
