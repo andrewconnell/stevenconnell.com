@@ -1,5 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{{ if site.Params.noindex }}<meta name="robots" content="noindex, nofollow">{{ end }}
 <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
 {{ $desc := or .Description site.Params.description }}
 {{ with $desc }}<meta name="description" content="{{ . }}">{{ end }}

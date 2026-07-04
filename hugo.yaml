@@ -2,6 +2,9 @@ baseURL: "https://stevenconnell.com/"
 languageCode: "en-us"
 title: "Steven Connell"
 
+# Hugo generates robots.txt from layouts/robots.txt.
+enableRobotsTXT: true
+
 # No taxonomies yet — avoids empty /tags/ and /categories/ pages and the
 # "no layout for kind taxonomy" warning. Re-enable when content metadata lands.
 disableKinds:
@@ -11,6 +14,9 @@ disableKinds:
 params:
   description: "Portfolio of Steven Connell, fashion designer and SCAD senior."
   tagline: "Fashion designer. Rising senior at Savannah College of Art & Design."
+  # Hidden while the design is in progress: adds a noindex meta tag and makes
+  # robots.txt disallow all crawlers. Set to false at launch to go public.
+  noindex: true
 
 menu:
   main:
