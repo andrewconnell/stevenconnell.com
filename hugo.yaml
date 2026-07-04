@@ -2,6 +2,12 @@ baseURL: "https://stevenconnell.com/"
 languageCode: "en-us"
 title: "Steven Connell"
 
+# No taxonomies yet — avoids empty /tags/ and /categories/ pages and the
+# "no layout for kind taxonomy" warning. Re-enable when content metadata lands.
+disableKinds:
+  - taxonomy
+  - term
+
 params:
   description: "Portfolio of Steven Connell, fashion designer and SCAD senior."
   tagline: "Fashion designer. Rising senior at Savannah College of Art & Design."
