@@ -1,0 +1,16 @@
+# Hugo build output
+/public/
+/resources/_gen/
+.hugo_build.lock
+hugo_stats.json
+
+# Node
+/node_modules/
+
+# Editor / OS
+.DS_Store
+*.log
+
+# Env
+.env
+.env.local
