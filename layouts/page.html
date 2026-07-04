@@ -1,0 +1,7 @@
+{{ define "main" }}
+<article class="mx-auto max-w-3xl px-4 py-16">
+  <h1 class="text-3xl font-semibold tracking-tight">{{ .Title }}</h1>
+  {{ with .Params.summary }}<p class="mt-2 text-neutral-500">{{ . }}</p>{{ end }}
+  <div class="prose mt-8">{{ .Content }}</div>
+</article>
+{{ end }}
