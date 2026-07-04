@@ -1,0 +1,36 @@
+baseURL: "https://stevenconnell.com/"
+languageCode: "en-us"
+title: "Steven Connell"
+
+params:
+  description: "Portfolio of Steven Connell, fashion designer and SCAD senior."
+  tagline: "Fashion designer. Rising senior at Savannah College of Art & Design."
+
+menu:
+  main:
+    - name: Work
+      pageRef: /work
+      weight: 10
+    - name: About
+      pageRef: /about
+      weight: 20
+    - name: Contact
+      pageRef: /contact
+      weight: 30
+
+build:
+  buildStats:
+    enable: true
+  cachebusters:
+    - source: 'assets/notwatching/hugo_stats\.json'
+      target: css
+    - source: '(postcss|tailwind)\.config\.js'
+      target: css
+
+module:
+  mounts:
+    - source: assets
+      target: assets
+    - disableWatch: true
+      source: hugo_stats.json
+      target: assets/notwatching/hugo_stats.json
