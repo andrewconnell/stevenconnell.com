@@ -256,7 +256,7 @@ git commit -m "chore: 🔧 add hugo site config with tailwind build wiring"
 ```go-html-template
 <header class="border-b border-neutral-200" x-data="{ open: false }">
   <div class="mx-auto max-w-5xl px-4 flex items-center justify-between h-16">
-    <a href="{{ "/" | relLangURL }}" class="text-lg font-semibold tracking-tight">{{ site.Title }}</a>
+    <a href="{{ site.Home.RelPermalink }}" class="text-lg font-semibold tracking-tight">{{ site.Title }}</a>
     <nav class="hidden sm:flex gap-6">
       {{ range site.Menus.main }}
         {{ $u := .URL }}{{ with .Page }}{{ $u = .RelPermalink }}{{ end }}
@@ -317,7 +317,7 @@ git commit -m "chore: 🔧 add hugo site config with tailwind build wiring"
   <h1 class="text-4xl sm:text-6xl font-semibold tracking-tight">{{ site.Title }}</h1>
   <p class="mt-4 text-lg text-neutral-600 max-w-prose">{{ site.Params.tagline }}</p>
   <div class="mt-8">
-    <a href="{{ "/work/" | relLangURL }}" class="inline-block border border-neutral-900 px-5 py-2 text-sm hover:bg-neutral-900 hover:text-white transition-colors">View Work</a>
+    <a href="{{ with site.GetPage "/work" }}{{ .RelPermalink }}{{ end }}" class="inline-block border border-neutral-900 px-5 py-2 text-sm hover:bg-neutral-900 hover:text-white transition-colors">View Work</a>
   </div>
   {{ with .Content }}<div class="prose mt-12">{{ . }}</div>{{ end }}
 </section>
