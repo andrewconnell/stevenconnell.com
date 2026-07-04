@@ -5,6 +5,7 @@
     {{ with (templates.Defer (dict "key" "global")) }}
       {{ partial "css.html" . }}
     {{ end }}
+    {{ partial "js.html" . }}
   </head>
   <body class="min-h-full flex flex-col bg-white text-neutral-900 antialiased">
     {{ partial "header.html" . }}
