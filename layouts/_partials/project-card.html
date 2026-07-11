@@ -1,0 +1,26 @@
+{{ $cover := .Resources.GetMatch (.Params.cover | default "cover.jpg") }}
+{{ $multi := gt (len .Params.gallery) 1 }}
+<a href="{{ .RelPermalink }}" class="group flex flex-col gap-[var(--s-3)] text-ink no-underline">
+  <div class="relative">
+    {{ if $multi }}
+      <span class="absolute inset-0 translate-x-[8px] translate-y-[8px] bg-[var(--paper-200)] z-0"></span>
+      <span class="absolute inset-0 translate-x-[4px] translate-y-[4px] bg-sunken z-0" style="box-shadow:0 0 0 1px var(--paper-50)"></span>
+    {{ end }}
+    <div class="relative z-[1] aspect-[4/5] bg-sunken overflow-hidden">
+      {{ if $cover }}
+        {{ partial "img.html" (dict "res" $cover "ratio" "4/5" "alt" .Title
+            "sizes" "(min-width:1025px) 30vw, (min-width:641px) 45vw, 90vw"
+            "class" "w-full h-full object-cover block transition-[opacity] duration-[260ms] group-hover:opacity-[0.82]") }}
+      {{ else }}
+        <div class="w-full h-full flex items-center justify-center text-faint u-eyebrow">Image</div>
+      {{ end }}
+    </div>
+  </div>
+  <div class="flex items-baseline justify-between gap-[var(--s-4)]">
+    <span class="flex items-baseline gap-[var(--s-3)] min-w-0">
+      <span class="text-body text-ink truncate">{{ .Title }}</span>
+      {{ with .Params.category }}<span class="u-label text-muted whitespace-nowrap">{{ . }}</span>{{ end }}
+    </span>
+    {{ with .Date }}<span class="u-caption whitespace-nowrap">{{ .Format "2006" }}</span>{{ end }}
+  </div>
+</a>
