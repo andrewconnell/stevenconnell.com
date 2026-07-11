@@ -1,0 +1,62 @@
+/* Base element defaults + the .u-* helper classes ported from the
+   design system. The brand is mostly the absence of styling. */
+
+::selection { background: var(--select-bg); color: var(--select-fg); }
+
+body {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font: var(--role-body);
+  font-feature-settings: "kern" 1, "liga" 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---- typographic helpers ---- */
+.u-label {
+  font: var(--w-medium) var(--t-micro)/1 var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: var(--track-label);
+}
+.u-eyebrow {
+  font: var(--w-regular) var(--t-micro)/1 var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: var(--track-eyebrow);
+  color: var(--text-muted);
+}
+.u-display {
+  font: var(--role-display);
+  letter-spacing: var(--track-tight);
+}
+.u-prose {
+  font: var(--role-prose);
+  color: var(--text-secondary);
+  max-width: var(--max-prose);
+}
+.u-caption {
+  font: var(--role-caption);
+  color: var(--text-muted);
+}
+
+/* ---- the one interaction primitive: a quiet link ---- */
+.u-link {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--hover-fade);
+}
+.u-link:hover { opacity: 0.55; }
+
+/* serif prose body (Hugo .Content) — long-form editorial copy */
+.prose-serif {
+  font: var(--role-prose);
+  color: var(--text-secondary);
+  max-width: var(--max-prose);
+}
+.prose-serif > * + * { margin-top: var(--s-4); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

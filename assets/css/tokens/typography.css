@@ -1,0 +1,34 @@
+:root {
+  --font-sans:  'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-ui:    var(--font-sans);
+
+  --w-light:   300;
+  --w-regular: 400;
+  --w-medium:  500;
+  --w-semi:    600;
+
+  --t-display: 3.5rem;
+  --t-h1:      2.25rem;
+  --t-h2:      1.625rem;
+  --t-h3:      1.1875rem;
+  --t-body:    1rem;
+  --t-small:   0.875rem;
+  --t-micro:   0.75rem;
+
+  --lh-tight:  1.05;
+  --lh-snug:   1.2;
+  --lh-normal: 1.5;
+  --lh-relaxed:1.65;
+
+  --track-label:  0.14em;
+  --track-eyebrow:0.22em;
+  --track-tight: -0.01em;
+  --track-normal: 0;
+
+  --role-display:  var(--w-light) var(--t-display)/var(--lh-tight) var(--font-serif);
+  --role-h1:       var(--w-regular) var(--t-h1)/var(--lh-snug) var(--font-sans);
+  --role-body:     var(--w-regular) var(--t-body)/var(--lh-normal) var(--font-sans);
+  --role-prose:    var(--w-regular) var(--t-body)/var(--lh-relaxed) var(--font-serif);
+  --role-caption:  var(--w-regular) var(--t-small)/var(--lh-normal) var(--font-sans);
+}
