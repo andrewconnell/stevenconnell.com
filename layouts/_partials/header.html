@@ -1,21 +1,16 @@
-<header class="border-b border-neutral-200" x-data="{ open: false }">
-  <div class="mx-auto max-w-5xl px-4 flex items-center justify-between h-16">
-    <a href="{{ site.Home.RelPermalink }}" class="text-lg font-semibold tracking-tight">{{ site.Title }}</a>
-    <nav class="hidden sm:flex gap-6">
-      {{ range site.Menus.main }}
-        {{ $u := .URL }}{{ with .Page }}{{ $u = .RelPermalink }}{{ end }}
-        <a href="{{ $u }}" class="text-sm hover:text-neutral-500">{{ .Name }}</a>
-      {{ end }}
-    </nav>
-    <button type="button" class="sm:hidden text-sm" @click="open = !open" :aria-expanded="open" aria-label="Toggle menu">
-      <span x-show="!open">Menu</span>
-      <span x-show="open" x-cloak>Close</span>
-    </button>
-  </div>
-  <nav x-show="open" x-cloak class="sm:hidden border-t border-neutral-200 px-4 py-3 flex flex-col gap-3">
+<header class="flex items-baseline justify-between gap-[var(--s-6)] px-[var(--page-margin)] py-[var(--s-6)] w-full">
+  <a href="{{ site.Home.RelPermalink }}"
+     class="inline-block font-serif font-light text-h3 leading-none text-ink u-link"
+     style="letter-spacing:0.01em">{{ site.Title }}</a>
+  <nav class="flex gap-[var(--s-6)] items-baseline">
     {{ range site.Menus.main }}
-      {{ $u := .URL }}{{ with .Page }}{{ $u = .RelPermalink }}{{ end }}
-      <a href="{{ $u }}" class="text-sm" @click="open = false">{{ .Name }}</a>
+      {{ $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
+      <a href="{{ .PageRef | default .URL | relLangURL }}"
+         {{ if $active }}aria-current="page"{{ end }}
+         class="u-label text-ink whitespace-nowrap pb-[2px] border-b transition-[opacity] duration-[260ms]
+                {{ if $active }}border-ink opacity-100{{ else }}border-transparent opacity-70 hover:opacity-100{{ end }}">
+        {{ .Name }}
+      </a>
     {{ end }}
   </nav>
 </header>
