@@ -2,7 +2,7 @@
   <span style="letter-spacing:0.01em">© {{ now.Year }} {{ site.Title }} — {{ site.Params.location }}</span>
   <nav class="flex gap-[var(--s-5)]">
     {{ range site.Params.socials }}
-      <a href="{{ .href }}" class="u-link">{{ .label }}</a>
+      <a href="{{ .href }}" class="u-link u-tap">{{ .label }}</a>
     {{ end }}
   </nav>
 </footer>

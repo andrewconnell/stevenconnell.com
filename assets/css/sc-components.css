@@ -60,3 +60,10 @@ body {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ≥44px touch target for small inline links without shifting layout */
+.u-tap {
+  display: inline-block;
+  padding-block: 15px;
+  margin-block: -15px;
+}

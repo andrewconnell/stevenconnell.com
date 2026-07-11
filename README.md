@@ -25,7 +25,7 @@ npm run build      # production build to ./public
 ## Project layout
 
 - `content/` — Markdown pages (Home, Work + collections, About, Contact).
-- `layouts/` — Hugo templates (flattened v0.146+ system: `baseof.html`, `_partials/`, `home.html`, `list.html`, `page.html`).
+- `layouts/` — Hugo templates (flattened v0.146+ system: `baseof.html`, `_partials/` (head, css, header, footer, img, project-card), `home.html`, `work/list.html`, `work/single.html`, `about.html`, `contact.html`, `page.html`).
 - `assets/css/main.css` — Tailwind entry + design tokens (single place to restyle).
 - `static/CNAME` — custom domain marker for GitHub Pages.
 - `.github/workflows/deploy.yml` — CI build + deploy.
