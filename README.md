@@ -2,7 +2,7 @@
 
 Portfolio site for Steven Connell — fashion designer, rising senior at Savannah College of Art & Design (SCAD).
 
-Built with [Hugo](https://gohugo.io) (extended), [Tailwind CSS v4](https://tailwindcss.com), TypeScript, and [Alpine.js](https://alpinejs.dev). The visual theme is a neutral placeholder; the full design is developed separately and applied later.
+Built with [Hugo](https://gohugo.io) (extended) and [Tailwind CSS v4](https://tailwindcss.com). The design system theme is applied, driven by `assets/css/tokens/` + `layouts/`.
 
 ## Prerequisites
 
@@ -20,7 +20,6 @@ Other scripts:
 
 ```bash
 npm run build      # production build to ./public
-npm run typecheck  # tsc --noEmit over assets/js
 ```
 
 ## Project layout
@@ -28,13 +27,12 @@ npm run typecheck  # tsc --noEmit over assets/js
 - `content/` — Markdown pages (Home, Work + collections, About, Contact).
 - `layouts/` — Hugo templates (flattened v0.146+ system: `baseof.html`, `_partials/`, `home.html`, `list.html`, `page.html`).
 - `assets/css/main.css` — Tailwind entry + design tokens (single place to restyle).
-- `assets/js/main.ts` — Alpine.js bootstrap.
 - `static/CNAME` — custom domain marker for GitHub Pages.
 - `.github/workflows/deploy.yml` — CI build + deploy.
 
 ## Deployment (GitHub Pages)
 
-Pushes to `main` trigger `.github/workflows/deploy.yml`, which typechecks, builds with Hugo, and publishes to GitHub Pages.
+Pushes to `main` trigger `.github/workflows/deploy.yml`, which builds with Hugo and publishes to GitHub Pages.
 
 One-time repo setup:
 
@@ -70,5 +68,6 @@ DNS is hosted at Cloudflare. Target: `stevenconnell.com` proxied through Cloudfl
 
 ## Roadmap
 
-- Apply the finished Claude Design theme (edit `assets/css/main.css` tokens + `layouts/_partials`).
-- Add real content archetypes and metadata definitions for collections.
+- Replace grayscale placeholder photography in `content/work/*/` and `content/about/` with Steven's real images.
+- Add remaining projects with `hugo new work/<slug>/index.md` (see `archetypes/work.md`).
+- At launch: set `params.noindex: false` in `hugo.yaml` to go public.
