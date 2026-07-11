@@ -1,0 +1,70 @@
+{{ define "main" }}
+{{ $cover := .Resources.GetMatch (.Params.cover | default "cover.jpg") }}
+{{ $siblings := .CurrentSection.Pages.ByWeight }}
+{{ $next := "" }}
+{{ range $i, $p := $siblings }}
+  {{ if eq $p.RelPermalink $.RelPermalink }}
+    {{ $next = index $siblings (mod (add $i 1) (len $siblings)) }}
+  {{ end }}
+{{ end }}
+
+<article class="px-[var(--page-margin)]">
+  <a href="{{ .CurrentSection.RelPermalink }}" class="u-label u-link inline-block pt-[var(--s-5)] pb-[var(--s-6)] text-muted">← Work</a>
+
+  <header class="grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-[var(--s-8)] items-end border-t border-line pt-[var(--s-6)] mb-[var(--s-8)]">
+    <div>
+      <p class="u-eyebrow mb-[var(--s-4)]">{{ .Params.category }}{{ with .Date }} — {{ .Format "2006" }}{{ end }}</p>
+      <h1 class="font-serif font-light text-ink m-0 leading-[1.02]"
+          style="font-size:clamp(2rem,8vw,var(--t-display));letter-spacing:var(--track-tight)">{{ .Title }}</h1>
+    </div>
+    <p class="u-prose m-0">{{ .Params.summary }}</p>
+  </header>
+
+  {{ with $cover }}
+    <figure class="m-0 flex flex-col gap-[var(--s-3)]">
+      <div class="w-full bg-sunken overflow-hidden aspect-[16/9]">
+        {{ partial "img.html" (dict "res" . "ratio" "16/9" "alt" $.Title "loading" "eager" "sizes" "100vw" "class" "w-full h-full object-cover block") }}
+      </div>
+    </figure>
+  {{ end }}
+
+  <section class="grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-[var(--s-8)] py-[var(--s-8)]">
+    <div class="prose-serif">{{ .Content }}</div>
+    <div>
+      <p class="u-label text-muted mb-[var(--s-4)]">Credits</p>
+      <dl class="grid grid-cols-[minmax(88px,max-content)_1fr] gap-x-[var(--s-5)] gap-y-[var(--s-3)] m-0">
+        {{ range .Params.credits }}
+          <dt class="u-label text-muted pt-[2px]" style="line-height:1.4">{{ .label }}</dt>
+          <dd class="m-0 u-caption text-secondary">{{ .value }}</dd>
+        {{ end }}
+      </dl>
+    </div>
+  </section>
+
+  {{ $gallery := .Params.gallery }}
+  {{ if gt (len $gallery) 1 }}
+    <div class="flex flex-col gap-[var(--s-7)] max-w-[var(--max-content)] mx-auto pb-[var(--s-9)]">
+      {{ range after 1 $gallery }}
+        {{ $img := $.Resources.GetMatch .src }}
+        {{ $ratio := .ratio | default "4/5" }}
+        {{ $caption := .caption }}
+        {{ with $img }}
+          <figure class="m-0 flex flex-col gap-[var(--s-3)]">
+            <div class="w-full bg-sunken overflow-hidden {{ if ne $ratio "natural" }}aspect-[{{ $ratio }}]{{ end }}">
+              {{ partial "img.html" (dict "res" . "ratio" $ratio "alt" (default "" $caption) "sizes" "100vw" "class" "w-full h-full object-cover block") }}
+            </div>
+            {{ with $caption }}<figcaption class="u-caption">{{ . }}</figcaption>{{ end }}
+          </figure>
+        {{ end }}
+      {{ end }}
+    </div>
+  {{ end }}
+
+  {{ with $next }}
+    <a href="{{ .RelPermalink }}" class="flex justify-between items-baseline border-t border-line py-[var(--s-6)] pb-[var(--s-8)] text-ink no-underline u-link">
+      <span class="u-label text-muted">Next</span>
+      <span class="font-serif font-light text-h2 leading-none text-ink">{{ .Title }} →</span>
+    </a>
+  {{ end }}
+</article>
+{{ end }}
