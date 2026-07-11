@@ -1,7 +1,10 @@
 ---
 title: "Contact"
-summary: "Get in touch."
+layout: "contact"
+email: "studio@stevenconnell.com"
+socials:
+  - { label: "Instagram", href: "https://instagram.com/" }
+  - { label: "Email",     href: "mailto:studio@stevenconnell.com" }
 ---
 
-- Email: [hello@stevenconnell.com](mailto:hello@stevenconnell.com)
-- Instagram: [@stevenconnell](https://instagram.com/)
+For commissions, collaborations, internships, or just to say hello.

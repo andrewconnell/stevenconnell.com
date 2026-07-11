@@ -1,5 +1,5 @@
 ---
-title: "Work"
+title: "Selected Work"
 ---
 
-Selected collections and projects. Placeholder listing until full content is added.
+Collections and projects — menswear, knitwear, and editorial. A single photograph or a full capsule; each is a folder of images and a few words.
