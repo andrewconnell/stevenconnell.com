@@ -61,9 +61,16 @@ body {
   }
 }
 
-/* ≥44px touch target for small inline links without shifting layout */
-.u-tap {
-  display: inline-block;
-  padding-block: 15px;
-  margin-block: -15px;
+/* >=44px touch target without altering the visible box (keeps border-b
+   underlines hugging the text; avoids overriding Tailwind padding utils). */
+.u-tap { position: relative; }
+.u-tap::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 100%;
+  min-height: 44px;
 }
