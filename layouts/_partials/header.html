@@ -5,7 +5,8 @@
   <nav class="flex gap-[var(--s-6)] items-baseline">
     {{ range site.Menus.main }}
       {{ $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
-      <a href="{{ .PageRef | default .URL | relLangURL }}"
+      {{ $u := .URL }}{{ with .Page }}{{ $u = .RelPermalink }}{{ end }}
+      <a href="{{ $u }}"
          {{ if $active }}aria-current="page"{{ end }}
          class="u-label text-ink whitespace-nowrap pb-[2px] border-b transition-[opacity] duration-[260ms]
                 {{ if $active }}border-ink opacity-100{{ else }}border-transparent opacity-70 hover:opacity-100{{ end }}">
