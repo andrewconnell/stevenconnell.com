@@ -1,0 +1,41 @@
+{{ define "main" }}
+{{ $portrait := .Resources.GetMatch (.Params.portrait | default "portrait.jpg") }}
+<section class="px-[var(--page-margin)]">
+  <div class="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-[var(--s-9)] pt-[var(--s-7)] pb-[var(--s-9)] items-start">
+    {{ with $portrait }}
+      <figure class="m-0 flex flex-col gap-[var(--s-3)]">
+        <div class="w-full bg-sunken overflow-hidden aspect-[4/5]">
+          {{ partial "img.html" (dict "res" . "ratio" "4/5" "alt" "Portrait of Steven Connell" "sizes" "(min-width:1025px) 40vw, 90vw" "class" "w-full h-full object-cover block") }}
+        </div>
+        {{ with $.Params.portraitCaption }}<figcaption class="u-caption">{{ . }}</figcaption>{{ end }}
+      </figure>
+    {{ end }}
+    <div>
+      <p class="u-eyebrow mb-[var(--s-5)]">About</p>
+      <h1 class="font-serif font-light text-h1 leading-[1.15] m-0 mb-[var(--s-6)] text-ink text-balance">{{ site.Params.tagline | default .Title }}</h1>
+      <div class="prose-serif">{{ .Content }}</div>
+
+      <div class="border-t border-line mt-[var(--s-7)] pt-[var(--s-6)] grid grid-cols-1 sm:grid-cols-2 gap-[var(--s-7)]">
+        <div>
+          <p class="u-label text-muted mb-[var(--s-4)]">Education</p>
+          <dl class="grid grid-cols-[minmax(88px,max-content)_1fr] gap-x-[var(--s-5)] gap-y-[var(--s-3)] m-0">
+            {{ range .Params.education }}
+              <dt class="u-label text-muted pt-[2px]" style="line-height:1.4">{{ .label }}</dt>
+              <dd class="m-0 u-caption text-secondary">{{ .value }}</dd>
+            {{ end }}
+          </dl>
+        </div>
+        <div>
+          <p class="u-label text-muted mb-[var(--s-4)]">Recognition</p>
+          <dl class="grid grid-cols-[minmax(88px,max-content)_1fr] gap-x-[var(--s-5)] gap-y-[var(--s-3)] m-0">
+            {{ range .Params.recognition }}
+              <dt class="u-label text-muted pt-[2px]" style="line-height:1.4">{{ .label }}</dt>
+              <dd class="m-0 u-caption text-secondary">{{ .value }}</dd>
+            {{ end }}
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}
