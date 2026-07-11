@@ -1,0 +1,41 @@
+:root {
+  /* ---- base ink ramp (warm-neutral, near-black to paper) ---- */
+  --ink-900: #14110F;
+  --ink-700: #3A352F;
+  --ink-500: #6E6760;
+  --ink-300: #A8A29A;
+  --ink-200: #C9C4BC;
+  --ink-100: #E6E2DB;
+
+  /* ---- paper ramp ---- */
+  --paper-0:  #FFFFFF;
+  --paper-50: #FAF9F6;
+  --paper-100:#F3F1EC;
+  --paper-200:#EBE8E1;
+
+  /* ---- pure poles ---- */
+  --black: #0B0A09;
+  --white: #FFFFFF;
+
+  /* ============ semantic aliases ============ */
+  --bg-page:        var(--paper-50);
+  --bg-raised:      var(--paper-0);
+  --bg-sunken:      var(--paper-100);
+  --bg-invert:      var(--black);
+
+  --text-primary:   var(--ink-900);
+  --text-secondary: var(--ink-700);
+  --text-muted:     var(--ink-500);
+  --text-faint:     var(--ink-300);
+  --text-on-invert: var(--paper-50);
+
+  --line:           var(--ink-100);
+  --line-strong:    var(--ink-200);
+  --line-invert:    rgba(255,255,255,0.18);
+
+  --fill-hover:     var(--paper-100);
+  --fill-active:    var(--paper-200);
+
+  --select-bg:      var(--ink-900);
+  --select-fg:      var(--paper-50);
+}

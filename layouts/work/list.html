@@ -1,0 +1,13 @@
+{{ define "main" }}
+<section class="px-[var(--page-margin)]">
+  <div class="flex justify-between items-baseline flex-wrap gap-[var(--s-4)] pt-[var(--s-7)] pb-[var(--s-6)]">
+    <h1 class="font-serif font-light text-h1 leading-[1.1] m-0 text-ink">{{ .Title }}</h1>
+  </div>
+  {{ with .Content }}<div class="u-prose mb-[var(--s-7)]">{{ . }}</div>{{ end }}
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-[var(--gutter-grid)] gap-y-[var(--s-8)] border-t border-line pt-[var(--s-7)] pb-[var(--s-9)]">
+    {{ range .Pages.ByWeight }}
+      {{ partial "project-card.html" . }}
+    {{ end }}
+  </div>
+</section>
+{{ end }}

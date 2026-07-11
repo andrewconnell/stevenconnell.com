@@ -5,17 +5,13 @@
   "description": "Portfolio site for Steven Connell",
   "scripts": {
     "dev": "hugo server -D",
-    "build": "hugo --gc --minify",
-    "typecheck": "tsc --noEmit"
+    "build": "hugo --gc --minify"
   },
   "devDependencies": {
+    "@fontsource-variable/hanken-grotesk": "5.2.8",
+    "@fontsource-variable/newsreader": "5.2.10",
     "@tailwindcss/cli": "4.3.2",
     "@tailwindcss/typography": "0.5.20",
-    "@types/alpinejs": "3.13.11",
-    "tailwindcss": "4.3.2",
-    "typescript": "5.9.3"
-  },
-  "dependencies": {
-    "alpinejs": "3.15.12"
+    "tailwindcss": "4.3.2"
   }
 }

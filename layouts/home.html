@@ -1,10 +1,27 @@
 {{ define "main" }}
-<section class="mx-auto max-w-5xl px-4 py-24">
-  <h1 class="text-4xl sm:text-6xl font-semibold tracking-tight">{{ site.Title }}</h1>
-  <p class="mt-4 text-lg text-neutral-600 max-w-prose">{{ site.Params.tagline }}</p>
-  <div class="mt-8">
-    <a href="{{ with site.GetPage "/work" }}{{ .RelPermalink }}{{ end }}" class="inline-block border border-neutral-900 px-5 py-2 text-sm hover:bg-neutral-900 hover:text-white transition-colors">View Work</a>
+{{ $work := site.GetPage "/work" }}
+{{ $featured := where $work.Pages "Params.featured" true }}
+{{ $items := $featured }}
+{{ if lt (len $items) 1 }}{{ $items = $work.Pages }}{{ end }}
+{{ $items = first 6 $items }}
+
+<section class="px-[var(--page-margin)]">
+  <div class="max-w-[760px] pt-[var(--s-9)] pb-[var(--s-8)]">
+    {{ with .Params.eyebrow }}<p class="u-eyebrow mb-[var(--s-5)]">{{ . }}</p>{{ end }}
+    <h1 class="u-display m-0 text-ink text-balance"
+        style="font-size:clamp(2rem,8vw,var(--t-display))">{{ .Params.statement }}</h1>
   </div>
-  {{ with .Content }}<div class="prose mt-12">{{ . }}</div>{{ end }}
+
+  <div>
+    <div class="flex justify-between items-baseline border-t border-line pt-[var(--s-5)] mb-[var(--s-6)]">
+      <span class="u-label">Selected Work</span>
+      <a href="{{ $work.RelPermalink }}" class="u-label u-link">All projects →</a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-[var(--gutter-grid)] gap-y-[var(--s-7)] pb-[var(--s-9)]">
+      {{ range $items }}
+        {{ partial "project-card.html" . }}
+      {{ end }}
+    </div>
+  </div>
 </section>
 {{ end }}

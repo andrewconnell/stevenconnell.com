@@ -17,6 +17,10 @@ params:
   # Hidden while the design is in progress: adds a noindex meta tag and makes
   # robots.txt disallow all crawlers. Set to false at launch to go public.
   noindex: true
+  location: "Savannah, GA"
+  socials:
+    - { label: "Instagram", href: "https://instagram.com/" }
+    - { label: "Email",     href: "mailto:studio@stevenconnell.com" }
 
 menu:
   main:
@@ -41,6 +45,8 @@ module:
   mounts:
     - source: assets
       target: assets
+    - source: assets/fonts
+      target: static/fonts
     - disableWatch: true
       source: hugo_stats.json
       target: assets/notwatching/hugo_stats.json

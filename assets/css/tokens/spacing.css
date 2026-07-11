@@ -1,0 +1,37 @@
+:root {
+  --s-1:  4px;
+  --s-2:  8px;
+  --s-3:  12px;
+  --s-4:  16px;
+  --s-5:  24px;
+  --s-6:  32px;
+  --s-7:  48px;
+  --s-8:  64px;
+  --s-9:  96px;
+  --s-10: 128px;
+  --s-11: 192px;
+
+  --page-margin:   clamp(20px, 5vw, 72px);
+  --max-prose:     62ch;
+  --max-content:   1320px;
+  --gutter-grid:   clamp(8px, 1.4vw, 20px);
+
+  --r-none: 0;
+  --r-xs:   2px;
+  --r-full: 999px;
+
+  --bw:        1px;
+  --border:    var(--bw) solid var(--line);
+  --border-strong: var(--bw) solid var(--line-strong);
+
+  --shadow-none: none;
+  --shadow-sm:   0 1px 2px rgba(20,17,15,0.05);
+  --shadow-md:   0 8px 30px rgba(20,17,15,0.08);
+
+  --ease-out:   cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast:   140ms;
+  --dur-base:   260ms;
+  --dur-slow:   520ms;
+  --hover-fade: opacity var(--dur-base) var(--ease-out);
+}
