@@ -41,6 +41,8 @@ module:
   mounts:
     - source: assets
       target: assets
+    - source: assets/fonts
+      target: static/fonts
     - disableWatch: true
       source: hugo_stats.json
       target: assets/notwatching/hugo_stats.json
