@@ -6,7 +6,8 @@ draft: true
 category: ""          # Menswear | Knitwear | Editorial | Womenswear | Process
 summary: ""           # one-line description shown on the index + project header
 
-cover: "cover.jpg"    # required — index card + lede image
+cover: "cover.jpg"    # required — index card + default lede image
+# lede: ""            # optional — wide image for the 16/9 project lede
 featured: false        # surface on the home "Selected Work" grid
 weight: 100            # lower = earlier
 
@@ -20,7 +21,7 @@ credits:
 # Gallery — order, captions, frame ratio. Omit to fall back to filename sort.
 # ratio: natural | 3/4 | 4/5 | 1/1 | 16/9
 gallery:
-  - { src: "", caption: "", ratio: "4/5" }
+  - { src: "", caption: "", alt: "", ratio: "4/5" }
 ---
 
 Long-form project copy (serif prose). The first paragraph reads as the lede.

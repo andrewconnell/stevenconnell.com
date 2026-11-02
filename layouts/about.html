@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{ $portrait := .Resources.GetMatch (.Params.portrait | default "portrait.jpg") }}
 <section class="px-[var(--page-margin)]">
-  <div class="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-[var(--s-9)] pt-[var(--s-7)] pb-[var(--s-9)] items-start">
+  <div class="{{ if $portrait }}grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-[var(--s-9)] items-start{{ else }}max-w-[640px]{{ end }} pt-[var(--s-7)] pb-[var(--s-9)]">
     {{ with $portrait }}
       <figure class="m-0 flex flex-col gap-[var(--s-3)]">
         <div class="w-full bg-sunken overflow-hidden aspect-[4/5]">
@@ -15,6 +15,7 @@
       <h1 class="font-serif font-light text-h1 leading-[1.15] m-0 mb-[var(--s-6)] text-ink text-balance">{{ site.Params.tagline | default .Title }}</h1>
       <div class="prose-serif">{{ .Content }}</div>
 
+      {{ if or .Params.education .Params.recognition }}
       <div class="border-t border-line mt-[var(--s-7)] pt-[var(--s-6)] grid grid-cols-1 sm:grid-cols-2 gap-[var(--s-7)]">
         <div>
           <p class="u-label text-muted mb-[var(--s-4)]">Education</p>
@@ -35,6 +36,7 @@
           </dl>
         </div>
       </div>
+      {{ end }}
     </div>
   </div>
 </section>

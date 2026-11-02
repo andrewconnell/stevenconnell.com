@@ -1,6 +1,6 @@
-# StevenConnell.com
+# StevenConnell.net
 
-Portfolio site for Steven Connell — fashion designer, rising senior at Savannah College of Art & Design (SCAD).
+Portfolio site for Steven Connell — fashion designer, senior at Savannah College of Art & Design (SCAD).
 
 Built with [Hugo](https://gohugo.io) (extended) and [Tailwind CSS v4](https://tailwindcss.com). The design system theme is applied, driven by `assets/css/tokens/` + `layouts/`.
 
@@ -37,11 +37,11 @@ Pushes to `main` trigger `.github/workflows/deploy.yml`, which builds with Hugo 
 One-time repo setup:
 
 1. **Settings → Pages → Build and deployment → Source:** select **GitHub Actions**.
-2. **Settings → Pages → Custom domain:** enter `stevenconnell.com` and save. (The `static/CNAME` file keeps this set across deploys.)
+2. **Settings → Pages → Custom domain:** enter `stevenconnell.net` and save. (The `static/CNAME` file keeps this set across deploys.)
 
 ## Custom domain + Cloudflare (proxied, cached)
 
-DNS is hosted at Cloudflare. Target: `stevenconnell.com` proxied through Cloudflare's edge in front of GitHub Pages.
+DNS is hosted at Cloudflare. Target: `stevenconnell.net` proxied through Cloudflare's edge in front of GitHub Pages.
 
 **Recommended order (avoids the TLS redirect loop):**
 
@@ -57,9 +57,9 @@ DNS is hosted at Cloudflare. Target: `stevenconnell.com` proxied through Cloudfl
    | AAAA  | @    | 2606:50c0:8001::153 |
    | AAAA  | @    | 2606:50c0:8002::153 |
    | AAAA  | @    | 2606:50c0:8003::153 |
-   | CNAME | www  | stevenconnell.com   |
+   | CNAME | www  | stevenconnell.net   |
 
-2. Wait until **GitHub → Settings → Pages** shows the certificate issued for `stevenconnell.com`, then enable **Enforce HTTPS** there.
+2. Wait until **GitHub → Settings → Pages** shows the certificate issued for `stevenconnell.net`, then enable **Enforce HTTPS** there.
 3. Switch the apex records to **Proxied** (orange cloud) in Cloudflare.
 4. In Cloudflare **SSL/TLS**, set the encryption mode to **Full** and enable **Always Use HTTPS**.
 5. Add a cache rule for fingerprinted assets (`/css/*` and `/js/*`): cache eligible, long edge TTL — safe because Hugo fingerprints filenames.
@@ -68,6 +68,7 @@ DNS is hosted at Cloudflare. Target: `stevenconnell.com` proxied through Cloudfl
 
 ## Roadmap
 
-- Replace grayscale placeholder photography in `content/work/*/` and `content/about/` with Steven's real images.
+- Add Steven's bio details and portrait to `content/about/index.md`.
+- Add Steven's real email and socials to `content/contact.md`, set `draft: false`, and restore the Contact entry in the `hugo.yaml` menu.
 - Add remaining projects with `hugo new work/<slug>/index.md` (see `archetypes/work.md`).
 - At launch: set `params.noindex: false` in `hugo.yaml` to go public.

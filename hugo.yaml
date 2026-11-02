@@ -1,4 +1,4 @@
-baseURL: "https://stevenconnell.com/"
+baseURL: "https://stevenconnell.net/"
 languageCode: "en-us"
 title: "Steven Connell"
 
@@ -13,14 +13,10 @@ disableKinds:
 
 params:
   description: "Portfolio of Steven Connell, fashion designer and SCAD senior."
-  tagline: "Fashion designer. Rising senior at Savannah College of Art & Design."
+  tagline: "Fashion designer."
   # Hidden while the design is in progress: adds a noindex meta tag and makes
   # robots.txt disallow all crawlers. Set to false at launch to go public.
   noindex: true
-  location: "Savannah, GA"
-  socials:
-    - { label: "Instagram", href: "https://instagram.com/" }
-    - { label: "Email",     href: "mailto:studio@stevenconnell.com" }
 
 menu:
   main:
@@ -30,9 +26,17 @@ menu:
     - name: About
       pageRef: /about
       weight: 20
-    - name: Contact
-      pageRef: /contact
-      weight: 30
+
+# Hugo 0.158+ no longer allows the Tailwind CLI by default.
+security:
+  exec:
+    allow:
+      - '^(dart-)?sass$'
+      - '^go$'
+      - '^git$'
+      - '^node$'
+      - '^postcss$'
+      - '^tailwindcss$'
 
 build:
   buildStats:
